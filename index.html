@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GovSchemes AI — Discover, understand, and access Indian government welfare schemes with AI-powered recommendations, voice assistance, and chatbot support.">
+  <title>GovSchemes AI — Government Schemes Platform</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ================= GOV TOP BAR ================= -->
+  <div class="gov-bar">
+    <div class="container gov-bar__inner">
+      <div class="gov-bar__left">
+        <span class="gov-bar__emblem">🏛️</span>
+        <span data-i18n="govBar">Government of India | भारत सरकार</span>
+      </div>
+      <div class="gov-bar__right">
+        <span data-i18n="govBarRight">An Initiative for Digital India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="navbar__brand" id="nav-brand">
+        <div class="navbar__logo">G</div>
+        <div>
+          <div class="navbar__title" data-i18n="brandTitle">GovSchemes AI</div>
+          <div class="navbar__subtitle" data-i18n="brandSubtitle">Smart Scheme Discovery</div>
+        </div>
+      </a>
+      <div class="navbar__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="lang-switcher">
+          <button class="lang-switcher__btn" id="lang-btn" aria-label="Switch Language">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="lang-current">English</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-switcher__dropdown" id="lang-dropdown">
+            <button class="lang-switcher__option active" data-lang="en">🇬🇧 English</button>
+            <button class="lang-switcher__option" data-lang="ta">🇮🇳 தமிழ்</button>
+            <button class="lang-switcher__option" data-lang="hi">🇮🇳 हिन्दी</button>
+          </div>
+        </div>
+
+        <!-- Login / User -->
+        <div id="nav-auth">
+          <button class="btn btn-primary navbar__login-btn" id="nav-login-btn" onclick="navigateTo('login')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span data-i18n="loginBtn">Login</span>
+          </button>
+        </div>
+        <div id="nav-user" class="hidden">
+          <div class="navbar__user">
+            <div class="navbar__avatar" id="user-avatar">U</div>
+            <div class="navbar__user-info">
+              <span class="navbar__username" id="user-name">User</span>
+              <span class="navbar__role" id="user-role-label"></span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="logout-btn" onclick="handleLogout()" data-i18n="logoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================
+       PAGE: HOME / LANDING
+       ==================================================== -->
+  <section class="page-section active" id="page-home">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container hero__content">
+        <div class="hero__badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span data-i18n="heroBadge">AI-Powered Scheme Discovery</span>
+        </div>
+        <h1 class="hero__title" data-i18n="heroTitle">
+          Find Government <span>Schemes</span> Made For You
+        </h1>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">
+          Discover welfare schemes, check your eligibility, and apply — all powered by intelligent AI recommendations.
+        </p>
+        <div class="hero__search">
+          <div class="search-bar">
+            <svg class="search-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-bar__input" id="hero-search" data-i18n-placeholder="searchPlaceholder" placeholder="Search for schemes, scholarships, subsidies…">
+            <button class="search-bar__btn" aria-label="Search" onclick="handleSearch()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hero__cta-row">
+          <button class="btn btn-primary btn-lg" id="hero-cta" onclick="handleFindSchemes()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i18n="heroCta">Find Schemes For You</span>
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="navigateTo('login')">
+            <span data-i18n="heroCtaSecondary">Login to Get Recommendations</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Scheme Banner -->
+    <div class="container">
+      <div class="featured-banner">
+        <div class="featured-banner__content">
+          <span class="featured-banner__tag" data-i18n="featuredTag">⭐ Featured Scheme</span>
+          <h3 class="featured-banner__title" data-i18n="featuredTitle">PM Kisan Samman Nidhi Yojana</h3>
+          <p class="featured-banner__desc" data-i18n="featuredDesc">
+            Direct income support of ₹6,000 per year in three equal installments to small and marginal farmer families.
+          </p>
+          <button class="btn featured-banner__btn" onclick="showSchemeDetails('pm-kisan')">
+            <span data-i18n="featuredBtn">Learn More</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="featured-banner__icon">🌾</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__number" data-i18n="stat1Num">500+</div>
+            <div class="stat-card__label" data-i18n="stat1Label">Government Schemes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number" data-i18n="stat2Num">36</div>
+            <div class="stat-card__label" data-i18n="stat2Label">States & UTs Covered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number" data-i18n="stat3Num">50+</div>
+            <div class="stat-card__label" data-i18n="stat3Label">Central Ministries</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number" data-i18n="stat4Num">1Cr+</div>
+            <div class="stat-card__label" data-i18n="stat4Label">Citizens Benefited</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="catTitle">Browse Scheme Categories</h2>
+            <p class="section-subtitle" data-i18n="catSubtitle">Explore schemes organized by category, state, or ministry</p>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="tabs mb-6" id="category-tabs">
+          <button class="tab active" data-tab="categories" data-i18n="tabCategories">Categories</button>
+          <button class="tab" data-tab="states" data-i18n="tabStates">States / UTs</button>
+          <button class="tab" data-tab="ministries" data-i18n="tabMinistries">Central Ministries</button>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="grid grid-4 gap-4" id="category-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       PAGE: LOGIN
+       ==================================================== -->
+  <section class="page-section" id="page-login">
+    <div class="login-page">
+      <div class="card login-card">
+        <div class="login-card__header">
+          <div class="login-card__icon">🔐</div>
+          <h2 class="login-card__title" data-i18n="loginTitle">Welcome Back</h2>
+          <p class="login-card__subtitle" data-i18n="loginSubtitle">Login to get personalized scheme recommendations</p>
+        </div>
+
+        <!-- Login Tabs -->
+        <div class="tabs mb-6" id="login-tabs">
+          <button class="tab active" data-tab="mobile" data-i18n="loginMobile">Mobile OTP</button>
+          <button class="tab" data-tab="email" data-i18n="loginEmail">Email</button>
+          <button class="tab" data-tab="aadhaar" data-i18n="loginAadhaar">Aadhaar</button>
+        </div>
+
+        <!-- Mobile OTP Form -->
+        <div class="login-form" id="login-mobile">
+          <div class="form-group">
+            <label class="form-label" data-i18n="mobileLabel">Mobile Number</label>
+            <input type="tel" class="form-input" id="mobile-input" placeholder="+91 XXXXX XXXXX" maxlength="15">
+          </div>
+          <button class="btn btn-primary" style="width:100%" id="send-otp-btn" onclick="handleSendOtp()" data-i18n="sendOtp">Send OTP</button>
+          <div class="form-group hidden" id="otp-group">
+            <label class="form-label" data-i18n="otpLabel">Enter OTP</label>
+            <div class="otp-row">
+              <input type="text" class="form-input" maxlength="1" id="otp-1">
+              <input type="text" class="form-input" maxlength="1" id="otp-2">
+              <input type="text" class="form-input" maxlength="1" id="otp-3">
+              <input type="text" class="form-input" maxlength="1" id="otp-4">
+            </div>
+          </div>
+          <button class="btn btn-primary hidden" style="width:100%" id="verify-otp-btn" onclick="handleVerifyOtp()" data-i18n="verifyLogin">Verify & Login</button>
+        </div>
+
+        <!-- Email Form -->
+        <div class="login-form hidden" id="login-email">
+          <div class="form-group">
+            <label class="form-label" data-i18n="emailLabel">Email Address</label>
+            <input type="email" class="form-input" id="email-input" placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="passwordLabel">Password</label>
+            <input type="password" class="form-input" id="password-input" placeholder="Enter password">
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="handleEmailLogin()" data-i18n="loginBtnText">Login</button>
+        </div>
+
+        <!-- Aadhaar Form -->
+        <div class="login-form hidden" id="login-aadhaar">
+          <div class="form-group">
+            <label class="form-label" data-i18n="aadhaarLabel">Aadhaar Number</label>
+            <input type="text" class="form-input" id="aadhaar-input" placeholder="XXXX XXXX XXXX" maxlength="14">
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: -4px;" data-i18n="aadhaarDisclaimer">
+            This is a prototype. No real Aadhaar verification is performed.
+          </p>
+          <button class="btn btn-primary" style="width:100%" onclick="handleAadhaarLogin()" data-i18n="verifyAadhaar">Verify with Aadhaar</button>
+        </div>
+
+        <div class="login-divider mt-6 mb-4">
+          <span data-i18n="orText">or</span>
+        </div>
+        <button class="btn btn-ghost" style="width:100%" onclick="navigateTo('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="continueGuest">Continue as Guest</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       PAGE: ROLE SELECTION
+       ==================================================== -->
+  <section class="page-section" id="page-role">
+    <div class="login-page">
+      <div class="card login-card" style="max-width: 600px;">
+        <div class="login-card__header">
+          <div class="login-card__icon">👤</div>
+          <h2 class="login-card__title" data-i18n="roleTitle">Select Your Profile</h2>
+          <p class="login-card__subtitle" data-i18n="roleSubtitle">Choose your category to get personalized scheme recommendations</p>
+        </div>
+
+        <div class="role-cards" id="role-cards">
+          <div class="card card-clickable role-card" data-role="student" onclick="selectRole('student')">
+            <span class="role-card__emoji">🎓</span>
+            <h3 class="role-card__title" data-i18n="roleStudent">Student</h3>
+            <p class="role-card__desc" data-i18n="roleStudentDesc">Scholarships, education loans, skill development programs</p>
+          </div>
+          <div class="card card-clickable role-card" data-role="farmer" onclick="selectRole('farmer')">
+            <span class="role-card__emoji">🌾</span>
+            <h3 class="role-card__title" data-i18n="roleFarmer">Farmer</h3>
+            <p class="role-card__desc" data-i18n="roleFarmerDesc">Crop support, subsidies, insurance, income support programs</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg mt-6" style="width:100%" id="role-continue-btn" onclick="handleRoleContinue()" disabled>
+          <span data-i18n="roleContinue">Continue</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       PAGE: DASHBOARD
+       ==================================================== -->
+  <section class="page-section" id="page-dashboard">
+    <div class="container dashboard">
+      <div class="dashboard__greeting">
+        <div class="dashboard__role-badge" id="dashboard-role-badge">
+          <span id="dashboard-role-emoji">🎓</span>
+          <span id="dashboard-role-text" data-i18n="roleStudentLabel">Student</span>
+        </div>
+        <h2 id="dashboard-greeting-text" data-i18n="dashGreeting">Welcome! Here are schemes recommended for you</h2>
+        <p data-i18n="dashSubtitle">Schemes recommended based on your profile. Explore and check your eligibility.</p>
+      </div>
+
+      <div class="dashboard__toolbar">
+        <div class="search-bar dashboard__filter-input">
+          <svg class="search-bar__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-bar__input" id="dashboard-search" data-i18n-placeholder="dashSearchPlaceholder" placeholder="Search recommended schemes…" oninput="filterDashboardSchemes()" style="min-height:48px; font-size: var(--font-size-base);">
+        </div>
+      </div>
+
+      <div class="schemes-grid" id="dashboard-schemes">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       PAGE: SCHEME DETAILS
+       ==================================================== -->
+  <section class="page-section" id="page-scheme-details">
+    <div class="container scheme-details">
+      <button class="back-btn" onclick="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span data-i18n="backBtn">Back to schemes</span>
+      </button>
+
+      <div class="scheme-details__header mt-6">
+        <h1 class="scheme-details__title" id="detail-title"></h1>
+        <div class="scheme-details__meta" id="detail-meta">
+          <!-- Tags injected by JS -->
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <div class="details-section">
+        <h3 class="details-section__title">
+          <span data-i18n="detailOverview">📋 Overview</span>
+        </h3>
+        <div class="details-section__content" id="detail-overview"></div>
+      </div>
+
+      <!-- Benefits -->
+      <div class="details-section">
+        <h3 class="details-section__title">
+          <span data-i18n="detailBenefits">🎁 Benefits</span>
+        </h3>
+        <div class="details-section__list" id="detail-benefits"></div>
+      </div>
+
+      <!-- Eligibility -->
+      <div class="details-section">
+        <h3 class="details-section__title">
+          <span data-i18n="detailEligibility">✅ Eligibility Criteria</span>
+        </h3>
+        <div class="details-section__list" id="detail-eligibility"></div>
+      </div>
+
+      <!-- Documents -->
+      <div class="details-section">
+        <h3 class="details-section__title">
+          <span data-i18n="detailDocuments">📄 Required Documents</span>
+        </h3>
+        <div class="details-section__list" id="detail-documents"></div>
+      </div>
+
+      <!-- AI Eligibility Result -->
+      <div class="eligibility-box" id="detail-eligibility-box">
+        <div class="eligibility-box__header">
+          <span class="eligibility-box__icon" id="eligibility-icon"></span>
+          <span class="eligibility-box__title" id="eligibility-title"></span>
+        </div>
+        <p class="eligibility-box__desc" id="eligibility-desc"></p>
+        <div class="eligibility-box__ai-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 5.5-4 7l-3 3-3-3c-2-1.5-4-4-4-7a7 7 0 0 1 7-7z"/></svg>
+          <span data-i18n="aiPowered">AI-Powered Assessment</span>
+        </div>
+      </div>
+
+      <!-- Apply Button -->
+      <div class="text-center mt-8">
+        <a href="#" class="btn btn-primary btn-lg" id="detail-apply-btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span data-i18n="applyBtn">Apply on Official Portal</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="app-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="navbar__logo" style="background: rgba(255,255,255,0.15);">G</div>
+            <div>
+              <div style="font-weight:700; font-size:var(--font-size-lg);">GovSchemes AI</div>
+            </div>
+          </div>
+          <p class="footer__brand-desc" data-i18n="footerDesc">
+            An AI-powered platform to help Indian citizens discover and access government welfare schemes. Designed for accessibility, inclusivity, and ease of use.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer__col-title" data-i18n="footerQuickLinks">Quick Links</h4>
+          <a href="#home" class="footer__link" data-i18n="footerHome">Home</a>
+          <a href="#" class="footer__link" data-i18n="footerSchemes">All Schemes</a>
+          <a href="#" class="footer__link" data-i18n="footerAbout">About</a>
+          <a href="#" class="footer__link" data-i18n="footerContact">Contact</a>
+        </div>
+        <div>
+          <h4 class="footer__col-title" data-i18n="footerCategories">Categories</h4>
+          <a href="#" class="footer__link" data-i18n="footerEducation">Education</a>
+          <a href="#" class="footer__link" data-i18n="footerAgriculture">Agriculture</a>
+          <a href="#" class="footer__link" data-i18n="footerHealth">Health</a>
+          <a href="#" class="footer__link" data-i18n="footerFinance">Finance</a>
+        </div>
+        <div>
+          <h4 class="footer__col-title" data-i18n="footerSupport">Support</h4>
+          <a href="#" class="footer__link" data-i18n="footerHelp">Help Center</a>
+          <a href="#" class="footer__link" data-i18n="footerFeedback">Feedback</a>
+          <a href="#" class="footer__link" data-i18n="footerAccessibility">Accessibility</a>
+          <a href="#" class="footer__link" data-i18n="footerPrivacy">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__disclaimer" data-i18n="footerDisclaimer">
+          ⚠️ Disclaimer: This is a prototype platform for demonstration purposes only. This platform does not store personal data, does not process real applications, and does not perform real Aadhaar verification. For official information, please visit the respective government portals.
+        </p>
+        <p class="footer__accessibility" data-i18n="footerAccessibilityStatement">
+          ♿ Accessibility: This platform is designed to be accessible to all users including those with disabilities. It supports screen readers, keyboard navigation, and high contrast display. Available in English, Tamil, and Hindi.
+        </p>
+        <p class="footer__disclaimer" style="margin-top:var(--space-2);">
+          © 2026 GovSchemes AI — <span data-i18n="footerRights">All rights reserved. Made with ❤️ for India.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================= VOICE ASSISTANT WIDGET ================= -->
+  <div class="voice-widget" id="voice-widget">
+    <button class="voice-toggle" id="voice-toggle" aria-label="Voice Assistant" onclick="toggleVoice()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <span class="voice-toggle__hint" data-i18n="voiceHint">Press Space to speak</span>
+    </button>
+    <div class="voice-panel" id="voice-panel">
+      <h4 class="voice-panel__title" data-i18n="voiceTitle">🎙️ Voice Assistant</h4>
+      <div class="voice-panel__waveform" id="voice-waveform">
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+        <div class="voice-panel__bar"></div>
+      </div>
+      <p class="voice-panel__status" id="voice-status" data-i18n="voiceIdle">Tap the mic to start speaking…</p>
+      <div class="voice-panel__result" id="voice-result"></div>
+      <p class="voice-panel__fallback" data-i18n="voiceFallback">
+        Voice not working? Use the <strong>chatbot</strong> instead →
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ================= CHATBOT WIDGET ================= -->
+  <div class="chat-widget" id="chat-widget">
+    <button class="chat-toggle" id="chat-toggle" aria-label="Open Chatbot" onclick="toggleChat()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div class="chat-toggle__badge"></div>
+    </button>
+    <div class="chat-panel" id="chat-panel">
+      <div class="chat-panel__header">
+        <div class="chat-panel__header-info">
+          <div class="chat-panel__avatar">🤖</div>
+          <div>
+            <div class="chat-panel__name" data-i18n="chatName">GovSchemes Assistant</div>
+            <div class="chat-panel__status" data-i18n="chatOnline">Online</div>
+          </div>
+        </div>
+        <button class="chat-panel__close" onclick="toggleChat()" aria-label="Close Chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="chat-panel__messages" id="chat-messages">
+        <div class="chat-msg chat-msg--bot" data-i18n="chatWelcome">
+          Hello! 👋 I'm your GovSchemes Assistant. How can I help you today? You can ask about schemes, scholarships, subsidies, or check your eligibility.
+        </div>
+      </div>
+      <div class="chat-suggestions" id="chat-suggestions">
+        <button class="chat-suggestion" onclick="sendChatSuggestion('Schemes for farmers')" data-i18n="chatSug1">Schemes for farmers</button>
+        <button class="chat-suggestion" onclick="sendChatSuggestion('Scholarships for students')" data-i18n="chatSug2">Scholarships for students</button>
+        <button class="chat-suggestion" onclick="sendChatSuggestion('Am I eligible?')" data-i18n="chatSug3">Am I eligible?</button>
+      </div>
+      <div class="chat-panel__input-area">
+        <input type="text" class="chat-panel__input" id="chat-input" data-i18n-placeholder="chatInputPlaceholder" placeholder="Type your question…" onkeydown="if(event.key==='Enter')sendChatMessage()">
+        <button class="chat-panel__send" onclick="sendChatMessage()" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/schemes.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
